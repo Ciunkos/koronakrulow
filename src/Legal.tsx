@@ -192,6 +192,9 @@ const Legal = ({ details, toggleDetails }: LegalProps) => (
       </div>
     )}
     <p className="contact">
+      Strona gry: <a href="https://koronakrulow.pl/">koronakrulow.pl</a>
+    </p>
+    <p className="contact">
       Kontakt:{" "}
       <a href="mailto:koronakrulow@ciunkos.com">koronakrulow@ciunkos.com</a>
     </p>
