@@ -1037,14 +1037,11 @@ let mediaTimeout: ReturnType<typeof setTimeout> | undefined;
 
 const getStartState = () => [getInitialState(false)];
 
-let stopFlag = false;
-
 const reset = async (
   updateProgress: UpdateProgress,
   custom = false,
   secondWave = false
 ): Promise<GameState[]> => {
-  stopFlag = false;
   stopGameplayTimeTracking = false;
 
   trackGameplayTime();
@@ -1151,6 +1148,11 @@ export default function App() {
   const [progress, setProgress] = useState<Progress>(() =>
     parseProgress(get("progress"))
   );
+  // Latest progress for updates that run in a row (a played week calls updateProgress many
+  // times before React re-renders); setProgress is only called from updateProgress.
+  const progressRef = useRef(progress);
+  // Set by the play/stop button while a week plays; the playWeek loop reads it between days.
+  const stopRef = useRef(false);
 
   const onMenuSetActive = (value: boolean) => {
     setMenuActive(value);
@@ -1194,12 +1196,10 @@ export default function App() {
     set("tvpis")(value ? "on" : "off");
   };
 
-  let progressCache = progress;
-
   const updateProgress: UpdateProgress = (f) => {
-    const next = f(progressCache);
+    const next = f(progressRef.current);
 
-    progressCache = next;
+    progressRef.current = next;
 
     setProgress(next);
 
@@ -1228,6 +1228,8 @@ export default function App() {
   };
 
   const resetState = async (custom = false, secondWave = false) => {
+    stopRef.current = false;
+
     const nextState = await reset(updateProgress, custom, secondWave);
 
     setState(nextState);
@@ -1240,10 +1242,10 @@ export default function App() {
   const onShowChartClick = () => setShowChart(true);
 
   const togglePlay = () => {
-    if (busy && !stopFlag) {
+    if (busy && !stopRef.current) {
       analytics(`fast-forward-stop`);
-      stopFlag = true;
-      setStop(stopFlag);
+      stopRef.current = true;
+      setStop(true);
     } else if (!busy) {
       playWeek();
     }
@@ -1363,14 +1365,14 @@ export default function App() {
       ////console.error(latestState.events);
 
       if (latestState.events && latestState.events.length > 0) {
-        stopFlag = false;
-        setStop(stopFlag);
+        stopRef.current = false;
+        setStop(false);
         break;
       }
 
-      if (stopFlag) {
-        stopFlag = false;
-        setStop(stopFlag);
+      if (stopRef.current) {
+        stopRef.current = false;
+        setStop(false);
         break;
       }
 
