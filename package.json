@@ -13,7 +13,7 @@
     "react-dom": "^19.3.1",
     "react-is": "^19.3.1",
     "recharts": "^3.11.3",
-    "sass": "^1.109.0",
+    "sass": "^2.1.0",
     "zod": "^4.6.7"
   },
   "scripts": {
@@ -44,18 +44,18 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
-    "@types/react": "^19.3.3",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "glob": "^15.0.3",
     "jimp": "^2.3.1",
     "jsdom": "^31.3.0",
     "node-fetch": "^3.3.2",
-    "oxlint": "^1.97.0",
+    "oxlint": "^1.98.0",
     "prettier": "^3.10.3",
     "sharp": "^0.35.6",
-    "typescript": "^7.0.2",
-    "vite": "^8.4.3",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4",
     "vitest": "^5.1.2"
   },
   "overrides": {
