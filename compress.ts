@@ -1,9 +1,8 @@
 import { promises } from "fs";
-import { glob } from "glob";
 import fs from "fs";
 import sharp from "sharp";
 
-const { writeFile } = promises;
+const { glob, writeFile } = promises;
 
 // Read each file fully before overwriting it.
 sharp.cache(false);
@@ -41,8 +40,12 @@ const optimize = (file: string) => {
 };
 
 const main = async () => {
-  // glob 9+ returns files in no particular order; sort for stable output.
-  const files = (await glob("build/static/media/*.{png,jpg}")).sort();
+  // glob yields files in no particular order; sort for stable output.
+  const files: string[] = [];
+  for await (const file of glob("build/static/media/*.{png,jpg}")) {
+    files.push(file);
+  }
+  files.sort();
   console.log(files);
 
   let i = 1;
